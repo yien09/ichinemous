@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { tmdbService } from '@/services/tmdb';
 import { HeroSection } from '@/components/HeroSection';
 import { CategorySection } from '@/components/CategorySection';
+import { SEO } from '@/components/SEO';
 
 export function Home() {
   const { data: popularMovies, isLoading: isLoadingPopular } = useQuery({
@@ -42,6 +43,10 @@ export function Home() {
       transition={{ duration: 0.6 }}
       className="min-h-screen"
     >
+      <SEO 
+        title="ichiNemous Streaming | Rekomendasi Film Anime Sedih & Horor Terbaik"
+        description="Temukan rekomendasi film anime yang bikin nangis, film dengan twist ending terbaik, hingga film horor. Streaming & tonton trailernya di sini!"
+      />
       {/* Hero Section */}
       <HeroSection />
 
@@ -60,7 +65,7 @@ export function Home() {
         />
 
         <CategorySection
-          title="🎬 Now Playing"
+          title="🔥 Film Apa yang Lagi Trending Sekarang"
           items={nowPlayingMovies?.results || []}
           isLoading={isLoadingNowPlaying}
         />
@@ -76,6 +81,12 @@ export function Home() {
           items={upcomingMovies?.results || []}
           isLoading={isLoadingUpcoming}
         />
+
+        {/* SEO Collection Links */}
+        <div className="flex flex-wrap justify-center gap-4 pt-8">
+          <a href="/collection/anime-sedih" className="text-sm text-primary/80 hover:text-primary underline underline-offset-4">Top 10 Film Anime yang Bikin Nangis</a>
+          <a href="/collection/twist-ending" className="text-sm text-primary/80 hover:text-primary underline underline-offset-4">Top 10 Film dengan Twist Ending Terbaik</a>
+        </div>
       </div>
     </motion.div>
   );

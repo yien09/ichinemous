@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { tmdbService, MovieDetails, Video, Cast } from '@/services/tmdb';
 import { useWatchlist } from '@/hooks/useLocalStorage';
 import { useState } from 'react';
+import { SEO } from '@/components/SEO';
 
 export function MovieDetail() {
   const { type, id } = useParams<{ type: string; id: string }>();
@@ -115,6 +116,12 @@ export function MovieDetail() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO 
+        title={`Penjelasan Ending & Sinopsis Film ${movie.title} (${movie.release_date ? new Date(movie.release_date).getFullYear() : ''}) - Apakah Aman Ditonton? | ichiNemous`}
+        description={`Baca sinopsis lengkap, review, dan tonton trailer film ${movie.title}. Cari tahu rating dan apakah film ini aman ditonton keluarga.`}
+        image={tmdbService.getImageURL(movie.poster_path, 'w500')}
+        type="article"
+      />
       {/* Backdrop with overlay */}
       <div className="relative">
         <div className="absolute inset-0 z-0">

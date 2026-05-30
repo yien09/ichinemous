@@ -4,6 +4,7 @@ import { tmdbService } from '@/services/tmdb';
 import { NoResults } from '@/components/NoResults';
 import { MovieCard } from '@/components/MovieCard';
 import { motion } from 'framer-motion';
+import { SEO } from '@/components/SEO';
 
 export function SearchResults() {
   const [searchParams] = useSearchParams();
@@ -47,6 +48,10 @@ export function SearchResults() {
 
   return (
     <div className="min-h-screen bg-background pt-20">
+      <SEO 
+        title={`Hasil Pencarian untuk "${query}" - ichiNemous`}
+        description={`Cari film dan acara TV terbaik dengan kata kunci "${query}" di ichiNemous.`}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

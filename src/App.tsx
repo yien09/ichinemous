@@ -8,7 +8,9 @@ import { Home } from "./pages/Home";
 import { Watchlist } from "./pages/Watchlist";
 import { MovieDetail } from "./pages/MovieDetail";
 import { SearchResults } from "./pages/SearchResults";
+import { Collection } from "./pages/Collection";
 import NotFound from "./pages/NotFound";
+import { HelmetProvider } from "react-helmet-async";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -22,8 +24,9 @@ const queryClient = new QueryClient({
 });
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
       <div className="min-h-screen bg-background text-foreground">
         <Toaster />
         <Sonner />
@@ -35,13 +38,15 @@ const App = () => (
             <Route path="/movie/:id" element={<MovieDetail />} />
             <Route path="/tv/:id" element={<MovieDetail />} />
             <Route path="/search" element={<SearchResults />} />
+            <Route path="/collection/:id" element={<Collection />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
       </div>
     </TooltipProvider>
-  </QueryClientProvider>
+    </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

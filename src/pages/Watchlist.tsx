@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { useWatchlist } from '@/hooks/useLocalStorage';
 import { tmdbService } from '@/services/tmdb';
 import { useNavigate } from 'react-router-dom';
+import { SEO } from '@/components/SEO';
 
 export function Watchlist() {
   const { watchlist, removeFromWatchlist } = useWatchlist();
@@ -22,6 +23,10 @@ export function Watchlist() {
   if (watchlist.length === 0) {
     return (
       <div className="min-h-screen pt-20 px-4">
+        <SEO 
+          title="Watchlist Film Online Gratis | ichiNemous Streaming"
+          description="Simpan dan pantau daftar watchlist film online gratis Anda di ichiNemous Streaming."
+        />
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -49,6 +54,10 @@ export function Watchlist() {
 
   return (
     <div className="min-h-screen pt-20 px-4">
+      <SEO 
+        title="Watchlist Film Online Gratis | ichiNemous Streaming"
+        description="Simpan dan pantau daftar watchlist film online gratis Anda di ichiNemous Streaming."
+      />
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
